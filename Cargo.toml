@@ -1,0 +1,28 @@
+[package]
+name        = "cachly"
+version     = "0.1.0-beta.1"
+edition     = "2021"
+description = "Official Rust SDK for cachly.dev – Managed Valkey/Redis cache with semantic AI caching"
+license     = "MIT"
+homepage    = "https://cachly.dev"
+repository  = "https://github.com/cachly-dev/sdk-rust"
+keywords    = ["redis", "valkey", "cache", "cachly", "semantic-cache"]
+categories  = ["database", "caching", "api-bindings"]
+exclude     = ["target/*", ".cargo/*", "tests/*", "*.sh"]
+
+[dependencies]
+redis      = { version = "0.25", features = ["tokio-comp", "connection-manager"] }
+tokio      = { version = "1", features = ["full"] }
+serde      = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror  = "1"
+uuid       = { version = "1", features = ["v4"] }
+reqwest    = { version = "0.12", features = ["json"], default-features = false, optional = true }
+
+[features]
+# Enable the vector-API feature to use the pgvector HNSW index.
+# Adds reqwest as a dependency; builds with TLS via rustls.
+vector-api = ["reqwest/rustls-tls"]
+
+[dev-dependencies]
+tokio    = { version = "1", features = ["full", "test-util"] }
