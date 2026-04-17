@@ -1,8 +1,11 @@
 # cachly – Rust SDK
 
-Official Rust SDK for [cachly.dev](https://cachly.dev) – Managed Valkey/Redis cache.
+> Official Rust SDK for [cachly.dev](https://cachly.dev) —  
+> Managed Valkey/Redis cache built for AI apps. **GDPR-compliant · German servers · Live in 30 seconds.**
 
-**DSGVO-compliant · German servers · 30s provisioning**
+[![Crates.io](https://img.shields.io/crates/v/cachly?logo=rust)](https://crates.io/crates/cachly)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](../../LICENSE)
+[![GDPR: EU-only](https://img.shields.io/badge/GDPR-EU%20only-green)](https://cachly.dev/legal)
 
 ## Installation
 
@@ -102,9 +105,9 @@ println!("{} {}", if result.hit { "⚡" } else { "🔄" }, result.value);
 | `get_or_set` | `async fn get_or_set<T, F, Fut>(...) -> Result<T>` | Get-or-set pattern |
 | `semantic` | `fn semantic<EF>(embed_fn: EF) -> SemanticCache<EF>` | Semantic cache |
 
-## Batch API – mehrere Ops in einem Round-Trip
+## Batch API — Multiple Ops in One Round-Trip
 
-Bündelt GET/SET/DEL/EXISTS/TTL-Ops in **einem** HTTP-Request oder einer Redis-Pipeline.
+Bundle GET/SET/DEL/EXISTS/TTL operations into **one** HTTP request or Redis pipeline.
 
 ```rust
 use cachly::{CachlyClient, BatchOp};
@@ -125,8 +128,39 @@ let results = client.batch(vec![
 // results[0].value     → Option<String>
 // results[2].ok        → Option<bool>
 // results[3].exists    → Option<bool>
-// results[4].ttl_secs  → Option<i64>  (-1 = kein TTL, -2 = nicht vorhanden)
+// results[4].ttl_secs  → Option<i64>  (-1 = no TTL, -2 = key missing)
 ```
+
+---
+
+## AI Dev Brain — Persistent Memory for Your Coding Assistant
+
+cachly ships a **30-tool MCP server** that gives Claude Code, Cursor, GitHub Copilot, and Windsurf a persistent memory across sessions — so they never forget your architecture, lessons learned, or last session context.
+
+```bash
+npx @cachly-dev/init
+```
+
+Or configure manually in your editor (`~/.vscode/mcp.json` / `.cursor/mcp.json`):
+
+```json
+{
+  "servers": {
+    "cachly": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@cachly-dev/mcp-server"],
+      "env": { "CACHLY_JWT": "your-jwt-token" }
+    }
+  }
+}
+```
+
+`session_start(instance_id, focus)` returns a full briefing in one call: last session summary, relevant lessons, open failures, brain health. 60 % fewer file reads, instant context, zero re-discovery.
+
+→ Full docs: [cachly.dev/docs/ai-memory](https://cachly.dev/docs/ai-memory)
+
+---
 
 ## Environment Variables
 
